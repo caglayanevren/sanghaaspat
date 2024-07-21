@@ -10,9 +10,10 @@ export default function GoogleMaps({ apikey, ...props }) {
             version: 'weekly',
         });
         let map;
-        loader.load().then(() => {
+        loader.load().then(async () => {
             const google = window.google;
             const myLatLng = { lat: 36.9888899646976, lng: 27.31811194687439 };
+            const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
             map = new google.maps.Map(googlemap.current, {
                 center: myLatLng,
                 zoom: 13,
@@ -23,10 +24,10 @@ export default function GoogleMaps({ apikey, ...props }) {
                 zoomControl: true, // remove the bottom-right buttons
             });
             const image = '/sangha-aspat-logo.png';
-            new google.maps.Marker({
+            new google.maps.marker.AdvancedMarkerElement({
                 position: myLatLng,
                 map,
-                icon: image,
+                //icon: image,
                 title: process.env.siteTitle,
             });
         });
