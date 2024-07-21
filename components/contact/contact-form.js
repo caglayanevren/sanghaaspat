@@ -2,7 +2,7 @@ import { Flex, Button, Input, Textarea, FormControl, FormLabel, chakra, Checkbox
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { ToastContainer, toast } from 'react-toastify';
-import InputMask from 'react-input-mask';
+import { InputMask } from '@react-input/mask';
 import 'react-toastify/dist/ReactToastify.min.css';
 import en from '../../locales/en';
 import tr from '../../locales/tr';
@@ -84,7 +84,7 @@ export default function ContactForm(params) {
                 </div>
                 <FormControl id="phone">
                     <FormLabel htmlFor="phone">{t.contact.phone}</FormLabel>
-                    <Input autoComplete="true" as={InputMask} mask="999 999 99 99" maskChar={null} type="phone" name="phone" placeholder={t.contact.phonePlaceholder} value={phone} onChange={(e) => setPhone(e.target.value)} required />
+                    <Input autoComplete="true" as={InputMask} mask="___ ___ __ __" replacement={{ _: /\d/ }} type="phone" name="phone" placeholder={t.contact.phonePlaceholder} onChange={(e) => setPhone(e.target.value)} required />
                 </FormControl>
                 <div className={styles.checkBox}>
                     <FormLabel htmlFor="email">{t.contact.emailText}</FormLabel>

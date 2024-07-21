@@ -2,7 +2,6 @@
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
-    swcMinify: false,
     reactStrictMode: true,
     i18n: {
         locales: ['en', 'tr'],
@@ -10,7 +9,6 @@ const nextConfig = {
         localeDetection: false,
     },
     images: {
-        domains: ['lh3.googleusercontent.com'],
         remotePatterns: [
             {
                 protocol: 'https',
@@ -19,6 +17,10 @@ const nextConfig = {
             {
                 protocol: 'https',
                 hostname: 's3-us-west-2.amazonaws.com',
+            },
+            {
+                protocol: 'https',
+                hostname: 'lh3.googleusercontent.com',
             },
         ],
     },
