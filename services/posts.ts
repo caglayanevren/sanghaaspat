@@ -13,8 +13,8 @@ export async function getAllPostsFromNotion() {
     });
 
     Object.keys(block).forEach((pageId) => {
-        if (block[pageId].value.type === 'page' && block[pageId].value.properties[propertyMap['Slug']]) {
-            const { properties, last_edited_time } = block[pageId].value;
+        const { properties, last_edited_time } = block[pageId].value;
+        if (block[pageId].value.type === 'page' && properties[propertyMap['Slug']]) {
 
             const contents = block[pageId].value.content || [];
             const dates = contents.map((content) => {

@@ -18,9 +18,9 @@ export async function getAllPostsFromNotion() {
         const { properties, last_edited_time } = block[pageId].value;
 
         if(properties !== undefined) {
-            //console.log(properties);
-            if (block[pageId].value.type === 'page' && properties[propertyMap['Slug']]) {    
-    
+
+            if (block[pageId].value.type === 'page' && properties[propertyMap['Slug']]) { 
+
                 const contents = block[pageId].value.content || [];
                 const dates = contents.map((content) => {
                     return block[content]?.value?.last_edited_time;
@@ -85,7 +85,9 @@ export async function getAllPostsFromNotion() {
                     imageurl: '',
                     startDate
                 });
+                
             }
+
         }
     });
     return allPosts;

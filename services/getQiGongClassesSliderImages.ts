@@ -13,13 +13,14 @@ export async function getAllImagesFromQiGongClassesSlider() {
     });
 
     Object.keys(block).forEach((pageId) => {
+
+        const { properties, last_edited_time } = block[pageId].value;
+
         if (
             block[pageId].value.type === 'page'
-            && block[pageId].value.properties[propertyMap['Image']]
-            && block[pageId].value.properties[propertyMap['Published']][0][0] === 'Yes'
+            && properties[propertyMap['Image']]
+            && properties[propertyMap['Published']][0][0] === 'Yes'
         ) {
-            const { properties, last_edited_time } = block[pageId].value;
-
             const contents = block[pageId].value.content || [];
             const dates = contents.map((content) => {
                 return block[content]?.value?.last_edited_time;
