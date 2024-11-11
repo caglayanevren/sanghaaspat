@@ -13,6 +13,8 @@ import en from '@/locales/en';
 import tr from '@/locales/tr';
 import { useRouter } from 'next/router';
 
+import { events as eventsConfig } from '../../../config/config'
+
 export async function getStaticPaths({ locales }: { locales: string[] }) {
     const allPosts = await getAllPostsFromNotion();
     //console.log("allPosts::",allPosts)
@@ -76,7 +78,7 @@ export default function PostPage(props: { post: Post, recordMap: ExtendedRecordM
 
     return (
         <Layout>
-            <CustomHead pageName={process.env.events} locale={props.lang} />
+            <CustomHead pageName={locale === 'en' ? eventsConfig.english : eventsConfig.turkish} locale={props.lang} />
             <Band />
             <Flex w={'full'} paddingBottom={12} id="events">
                 <VStack w={'full'} spacing={12}>

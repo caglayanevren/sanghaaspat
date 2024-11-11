@@ -7,6 +7,8 @@ import PostsGrid from '../../components/posts/posts-grid';
 import { getAllPostsFromNotion } from '../../services/events';
 import { Interval, DateTime } from 'luxon';
 
+import { events as eventsConfig } from '../../config/config'
+
 export async function getStaticProps({ locale }) {
     const allPosts = await getAllPostsFromNotion();
     const posts = allPosts.filter((p) => p.language === locale)
@@ -26,7 +28,7 @@ export default function Events(props) {
     return (
         <Layout>
             {/* {console.log("props.locale:", props.locale)} */}
-            <CustomHead pageName={process.env.events} locale={props.locale} />
+            <CustomHead pageName={props.locale === 'en' ? eventsConfig.english : eventsConfig.turkish} locale={props.locale} />
             <Band />
             <Flex w={'full'} className={firstSectionContainer} paddingBottom={12} paddingTop={8} id="events">
                 <VStack w={'full'} spacing={12}>
