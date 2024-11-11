@@ -5,9 +5,11 @@ import Triple from '../components/home/Triple';
 import Subscribe from '../components/home/Subscribe';
 import { getBlocks } from '../lib/notion';
 
+import { home as homeConfig } from '../config/config'
+
 export async function getStaticProps({ locale }) {
-    const pageIdEn = process.env.home.english.notionPageId;
-    const pageIdTr = process.env.home.turkish.notionPageId;
+    const pageIdEn = homeConfig.english.notionPageId;
+    const pageIdTr = homeConfig.turkish.notionPageId;
     const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
     const response = await getBlocks(pageId);
     
@@ -24,7 +26,7 @@ export async function getStaticProps({ locale }) {
 export default function Home(props) {
     return (
         <Layout>
-            <CustomHead pageName={process.env.home} locale={props.locale} />
+            <CustomHead pageName={props.locale === 'en' ? homeConfig.english : homeConfig.turkish} locale={props.locale} />
             <Hero motto={props.results.results[0].paragraph.rich_text[0].text.content} />
             <Triple
                 sanghatitle={props.results.results[1].heading_2.rich_text[0].text.content}

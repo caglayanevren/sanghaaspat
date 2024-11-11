@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
+import { pathTranslations } from '../config/config'
+
 export default function LocaleSwitcher() {
     const router = useRouter();
     const { locales, locale: activeLocale } = router;
@@ -10,7 +12,7 @@ export default function LocaleSwitcher() {
     //{console.log('p: ', pathname);}
     //{console.log('q: ', query);}
     //{console.log('as: ', asPath);}
-    const pathTranslations = process.env.pathTranslations;
+    //const pathTranslations = process.env.pathTranslations;
 
     const translatedPath = pathTranslations[otherLocales]?.[pathname];
     const as = translatedPath && activeLocale === 'en' ? `/${otherLocales}${translatedPath}` : translatedPath && activeLocale === 'tr' ? `${translatedPath}` : undefined;

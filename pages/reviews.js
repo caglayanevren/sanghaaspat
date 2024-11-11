@@ -10,6 +10,8 @@ import firstImage from '../public/images/reviews/reviews.jpg';
 import en from '../locales/en';
 import tr from '../locales/tr';
 
+import { reviews as reviewsConfig } from '../config/config';
+
 const testimonials = [
     {
         name: 'Görkem Orbay',
@@ -108,7 +110,7 @@ export default function Reviews(props) {
 
     return (
         <Layout>
-            <CustomHead pageName={process.env.reviews} locale={locale} />
+            <CustomHead pageName={props.locale === 'en' ? reviewsConfig.english : reviewsConfig.turkish} locale={locale} />
             <Band />
             <Flex w={'full'} className={firstSectionContainer} paddingBottom={12} id="reviews">
                 <VStack w={'full'} spacing={12}>

@@ -6,13 +6,15 @@ import { useRouter } from 'next/router';
 import MenuItem from './MenuItem';
 import LocaleSwitcher from '../LocaleSwitcher';
 
+import { home as homeConfig } from '../../config/config'
+
 export default function MenuLinks({ isOpen }) {
     const router = useRouter();
     const { locale, locales, defaultLocale } = router;
     return (
         <Box display={{ base: isOpen ? 'block' : 'none', md: 'block' }} flexBasis={{ base: '100%', md: 'auto' }}>
             <Stack spacing={[8, 8, 5, 10]} align="center" justify={['center', 'space-between', 'flex-end', 'flex-end']} direction={['column', 'column', 'row', 'row']} pt={[4, 4, 0, 0]}>
-                <Link href={locale === 'en' ? '/' : locale === 'tr' ? '/tr/' : 'lang error'} aria-label={locale === 'en' ? process.env.home.english.title : locale === 'tr' ? process.env.home.turkish.title : 'lang error'}>
+                <Link href={locale === 'en' ? '/' : locale === 'tr' ? '/tr/' : 'lang error'} aria-label={locale === 'en' ? homeConfig.english.title : locale === 'tr' ? homeConfig.turkish.title : 'lang error'}>
                     <SunIcon />
                 </Link>
                 <MenuItem

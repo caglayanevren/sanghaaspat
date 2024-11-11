@@ -9,11 +9,13 @@ import ImageSlider from '../components/ImageSlider2';
 
 import { getAllImagesFromQiMassageSlider } from '@/services/getQiMassageSliderImages';
 
+import { qimassage as qimassageConfig } from '../config/config';
+
 export async function getStaticProps({ locale }) {
     const allPosts = await getAllImagesFromQiMassageSlider();
 
-    const pageIdEn = process.env.qimassage.english.notionPageId;
-    const pageIdTr = process.env.qimassage.turkish.notionPageId;
+    const pageIdEn = qimassageConfig.english.notionPageId;
+    const pageIdTr = qimassageConfig.turkish.notionPageId;
 
     const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
 
@@ -43,7 +45,7 @@ export default function QiMassage(props) {
     const slider_images = props.allPosts;
     return (
         <Layout>
-            <CustomHead pageName={process.env.qimassage} locale={props.locale} />
+            <CustomHead pageName={props.locale === 'en' ? qimassageConfig.english : qimassageConfig.turkish} locale={props.locale} />
             <Band />
             <FirstSection title={props.results.properties.Title.title[0].text.content} contents={props.contents} />
             <Container maxW="container.lg">

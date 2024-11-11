@@ -8,14 +8,16 @@ import CVLayout from '../components/about-sangha/CVLayout';
 import zeynepCVImage from '../public/images/about-sangha/zeynep.jpg';
 import hazalCVImage from '../public/images/about-sangha/hazal.jpg';
 
+import { aboutSangha as aboutSanghaConfig } from '../config/config';
+
 export async function getStaticProps({ locale }) {
     //const notion = new Client({ auth: process.env.NOTION_API_KEY });
-    const pageIdEn = process.env.aboutSangha.english.notionPageId;
-    const pageIdTr = process.env.aboutSangha.turkish.notionPageId;
-    const firstCVIdEn = process.env.aboutSangha.english.firstCVId;
-    const firstCVIdTr = process.env.aboutSangha.turkish.firstCVId;
-    const secondCVIdEn = process.env.aboutSangha.english.secondCVId;
-    const secondCVIdTr = process.env.aboutSangha.turkish.secondCVId;
+    const pageIdEn = aboutSanghaConfig.english.notionPageId;
+    const pageIdTr = aboutSanghaConfig.turkish.notionPageId;
+    const firstCVIdEn = aboutSanghaConfig.english.firstCVId;
+    const firstCVIdTr = aboutSanghaConfig.turkish.firstCVId;
+    const secondCVIdEn = aboutSanghaConfig.english.secondCVId;
+    const secondCVIdTr = aboutSanghaConfig.turkish.secondCVId;
 
     const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
     const firstId = locale === 'en' ? firstCVIdEn : locale === 'tr' ? firstCVIdTr : 'lang error';
@@ -67,7 +69,7 @@ export default function About(props) {
         <Layout>
             {/* {console.log('ALLpageresults: ', props.firstcvresults)} */}
             {/* {console.log('ALLcontents: ', props.firstcvcontents)} */}
-            <CustomHead pageName={process.env.aboutSangha} locale={props.locale} />
+            <CustomHead pageName={props.locale === 'en' ? aboutSanghaConfig.english : aboutSanghaConfig.turkish} locale={props.locale} />
             <Band />
             <FirstSection title={props.results.properties.Title.title[0].text.content} contents={props.contents} />
             <CVLayout title={props.firstcvresults.properties.Title.title[0].text.content} degree={props.firstCVdegree} contents={props.firstcvcontents} name="zeynep" CVImage={zeynepCVImage} />

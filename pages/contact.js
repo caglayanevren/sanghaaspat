@@ -10,6 +10,8 @@ import en from '../locales/en';
 import tr from '../locales/tr';
 import styles from '../styles/ContactPage.module.scss';
 
+import {contact as contactConfig} from '../config/config'
+
 export default function Contact(props) {
     const router = useRouter();
     const { locale } = router;
@@ -19,7 +21,7 @@ export default function Contact(props) {
 
     return (
         <Layout>
-            <CustomHead pageName={process.env.contact} locale={locale} />
+            <CustomHead pageName={props.locale === 'en' ? contactConfig.english : contactConfig.turkish} locale={locale} />
             <Band />
             <Flex w={'full'} paddingBottom={12} id="contact">
                 <Container maxW="container.xl">

@@ -20,11 +20,14 @@ import { getPageTitle, getTextContent } from 'notion-utils'
 
 import { getAllImagesFromQiGongClassesSlider } from '@/services/getQiGongClassesSliderImages';
 
-export async function getStaticProps({ locale }) {
-    const allPosts = await getAllImagesFromQiGongClassesSlider();
+import { qigongClasses as qigongClassesConfig } from '../config/config';
+import { qimassage as qimassageConfig } from '../config/config';
 
-    const pageIdEn = process.env.qigongClasses.english.notionPageId;
-    const pageIdTr = process.env.qigongClasses.turkish.notionPageId;
+export async function getStaticProps({ locale }) {
+    const allImages = await getAllImagesFromQiGongClassesSlider();
+
+    const pageIdEn = qigongClassesConfig.english.notionPageId;
+    const pageIdTr = qigongClassesConfig.turkish.notionPageId;
 
     const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
 
@@ -43,7 +46,7 @@ export async function getStaticProps({ locale }) {
             blockresponse,
             locale,
             pageId,
-            allPosts,
+            allImages,
             allPrograms: allPrograms.sort((a,b)=> {
                 return a.sort - b.sort
             }),
@@ -57,10 +60,10 @@ export default function QiGongClasses(props) {
     const router = useRouter();
     const { locale } = router;
     const t = locale === 'en' ? en : tr;
-    const slider_images = props.allPosts;
+    const slider_images = props.allImages;
     return (
         <Layout>
-            <CustomHead pageName={process.env.qigongClasses} locale={props.locale} />
+            <CustomHead pageName={props.locale === 'en' ? qigongClassesConfig.english : qigongClassesConfig.turkish} locale={props.locale} />
             <Band />
             <Flex w={'full'} className={firstSectionContainer} paddingBottom={12} id="qigongclasses">
                 <VStack w={'full'} spacing={12}>
@@ -139,7 +142,7 @@ export default function QiGongClasses(props) {
                                     {props.blockresponse.results[16].paragraph.rich_text[0].plain_text}
                                 </Text>
                                 <Text as="p" marginTop="1rem">{props.blockresponse.results[17].paragraph.rich_text[0].plain_text}</Text>
-                                <Link href={locale == 'en' ? process.env.qimassage.english.path : `/tr${process.env.qimassage.turkish.path}`} _hover={{ textDecoration: 'none' }}>
+                                <Link href={locale == 'en' ? qimassageConfig.english.path : `/tr${qimassageConfig.turkish.path}`} _hover={{ textDecoration: 'none' }}>
                                     <Button rightIcon={<ArrowForwardIcon />}>{t.qigongClasses.qigongmassageLinkText}</Button>
                                 </Link>
                             </Box>

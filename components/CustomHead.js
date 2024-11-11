@@ -5,15 +5,15 @@ export default function CustomHead({ pageName, locale, ...props }) {
         <Head>
             <title>
                 {locale == 'en'
-                    ? `${process.env.siteTitle} | ${pageName.english.title}`
-                    : `${process.env.siteTitle} | ${pageName.turkish.title}`}
+                    ? `${process.env.siteTitle} | ${pageName.title}`
+                    : `${process.env.siteTitle} | ${pageName.title}`}
             </title>
             <meta
                 name="description"
                 content={
                     locale == 'en'
-                        ? `${pageName.english.desc}`
-                        : `${pageName.turkish.desc}`
+                        ? `${pageName.desc}`
+                        : `${pageName.desc}`
                 }
             />
             <link rel="icon" href="/favicon.ico" />
@@ -21,16 +21,16 @@ export default function CustomHead({ pageName, locale, ...props }) {
                 name="og:title"
                 content={
                     locale == 'en'
-                        ? `${process.env.siteTitle} | ${pageName.english.title}`
-                        : `${process.env.siteTitle} | ${pageName.turkish.title}`
+                        ? `${process.env.siteTitle} | ${pageName.title}`
+                        : `${process.env.siteTitle} | ${pageName.title}`
                 }
             />
             <meta
                 name="og:description"
                 content={
                     locale == 'en'
-                        ? `${pageName.english.desc}`
-                        : `${pageName.turkish.desc}`
+                        ? `${pageName.desc}`
+                        : `${pageName.desc}`
                 }
             />
             <meta name="og:image" content="/SanghaAspat.png" />

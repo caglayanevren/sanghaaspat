@@ -7,10 +7,12 @@ import RetreatForm from '../components/retreat/retreat-form';
 import FirstSection from '../components/retreat/FirstSection';
 import { Link, Flex, VStack, Box, Heading, Text, Container, Button } from '@chakra-ui/react';
 
+import { retreats as retreatsConfig } from '../config/config';
+
 export async function getStaticProps({ locale }) {
     //const notion = new Client({ auth: process.env.NOTION_API_KEY });
-    const pageIdEn = process.env.retreats.english.notionPageId;
-    const pageIdTr = process.env.retreats.turkish.notionPageId;
+    const pageIdEn = retreatsConfig.english.notionPageId;
+    const pageIdTr = retreatsConfig.turkish.notionPageId;
 
     const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
 
@@ -40,7 +42,7 @@ export default function About(props) {
         <Layout>
             {/* {console.log('Results: ', props.results)} */}
             {/* {console.log('Contents: ', props.contents)} */}
-            <CustomHead pageName={process.env.retreats} locale={props.locale} />
+            <CustomHead pageName={props.locale === 'en' ? retreatsConfig.english : retreatsConfig.turkish} locale={props.locale} />
             <Band />
             <FirstSection title={props.results.properties.Title.title[0].text.content} contents={props.contents} />
             <Container maxW="container.xl">
