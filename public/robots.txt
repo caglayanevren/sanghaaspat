@@ -6,3 +6,5 @@ Allow: /guides/*
 Disallow: /api/*
 Disallow: /_next/*
 Disallow: /js
+
+Sitemap: https://www.sanghaaspat.com/sitemap.xml
