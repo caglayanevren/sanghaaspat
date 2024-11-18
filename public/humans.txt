@@ -1,0 +1,15 @@
+# humanstxt.org/
+# The humans responsible & technology colophon
+
+Web Designer & Front-end Developer: Evren Çağlayan
+E-mail: caglayanevren@gmail.com
+https://caglayanevren.github.io/
+	
+# TECHNOLOGY COLOPHON
+
+	NextJs 14.2.5, Notion API
+	Typescript,	NodeJS, pNpM
+
+# SITE
+
+Last update: November 18, 2024 at 17:14 PM GMT+3
