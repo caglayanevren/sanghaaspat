@@ -1,4 +1,4 @@
-import { Link, Flex, VStack, Box, Heading, Text, Container, Button, Center } from '@chakra-ui/react';
+import { Flex, Container, Center } from '@chakra-ui/react';
 //import {  } from '../../styles/Footer.module.scss';
 
 export default function Footer() {
