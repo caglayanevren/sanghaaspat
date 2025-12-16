@@ -5,7 +5,7 @@ class MyDocument extends Document {
         return (
             <Html translate="no">
                 <Head>
-                    <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}`} />
+                    {/* <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}`} />
                     <script
                         dangerouslySetInnerHTML={{
                             __html: `
@@ -15,7 +15,7 @@ class MyDocument extends Document {
                             gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}');
                         `,
                         }}
-                    />
+                    /> */}
                     <meta name="google" content="notranslate" />
                 </Head>
                 <body>
