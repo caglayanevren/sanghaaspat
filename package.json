@@ -21,7 +21,7 @@
         "@react-input/mask": "^1.2.15",
         "@svgr/webpack": "^8.1.0",
         "@tailwindcss/line-clamp": "^0.4.4",
-        "axios": "^1.7.7",
+        "axios": "^1.13.2",
         "classnames": "^2.5.1",
         "dompurify": "^3.2.0",
         "framer-motion": "^11.18.2",
@@ -63,6 +63,13 @@
     },
     "engines": {
         "node": "22.21.1"
+    },
+    "pnpm": {
+        "overrides": {
+            "tar-fs": ">=2.1.4",
+            "js-yaml": ">=4.1.1",
+            "glob": ">=10.5.0"
+        }
     },
     "packageManager": "pnpm@10.26.0+sha512.3b3f6c725ebe712506c0ab1ad4133cf86b1f4b687effce62a9b38b4d72e3954242e643190fc51fa1642949c735f403debd44f5cb0edd657abe63a8b6a7e1e402"
 }
