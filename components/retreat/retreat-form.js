@@ -80,22 +80,22 @@ export default function RetreatForm(params) {
                 </div>
                 <div>
                     <FormLabel htmlFor="name">{t.retreat.fullName}</FormLabel>
-                    <Input type="text" id="name" name="name" placeholder={t.retreat.fullNamePlaceholder} value={name} onChange={(e) => setName(e.target.value)} required />
+                    <Input type="text" id="name" name="name" autoComplete="name" placeholder={t.retreat.fullNamePlaceholder} value={name} onChange={(e) => setName(e.target.value)} required />
                 </div>
                 <FormControl id="phone">
                     <FormLabel htmlFor="phone">{t.retreat.phone}</FormLabel>
-                    <Input as={InputMask} mask="___ ___ __ __" replacement={{ _: /\d/ }} type="phone" name="phone" placeholder={t.retreat.phonePlaceholder} onChange={(e) => setPhone(e.target.value)} required />
+                    <Input as={InputMask} mask="___ ___ __ __" replacement={{ _: /\d/ }} autoComplete="tel" type="phone" name="phone" placeholder={t.retreat.phonePlaceholder} onChange={(e) => setPhone(e.target.value)} required />
                 </FormControl>
                 <div className={styles.checkBox}>
                     <FormLabel htmlFor="email">{t.retreat.emailText}</FormLabel>
-                    <Input type="email" name="email" placeholder={t.retreat.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} required />
+                    <Input type="email" id="email" autoComplete="email" name="email" placeholder={t.retreat.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} required />
                     {/* <Checkbox size="md" colorScheme="white" onChange={(e) => setNewsapprove(e.target.checked)} defaultChecked>
                         {t.retreat.newsapproveCheckText}
                     </Checkbox> */}
                 </div>
                 <div>
                     <FormLabel htmlFor="message">{t.retreat.message}</FormLabel>
-                    <Textarea name="message" id="message" rows="5" placeholder={t.retreat.messagePlaceholder} value={message} onChange={(e) => setMessage(e.target.value)} required></Textarea>
+                    <Textarea name="message" id="message" rows="5" autoComplete="off" placeholder={t.retreat.messagePlaceholder} value={message} onChange={(e) => setMessage(e.target.value)} required></Textarea>
                 </div>
                 <Flex>
                     <Button disabled={disabled} type="submit" ref={btnRef}>

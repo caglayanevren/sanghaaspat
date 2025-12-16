@@ -80,22 +80,22 @@ export default function ContactForm(params) {
                 </div>
                 <div>
                     <FormLabel htmlFor="name">{t.contact.fullName}</FormLabel>
-                    <Input autoComplete="true" type="text" id="name" name="name" placeholder={t.contact.fullNamePlaceholder} value={name} onChange={(e) => setName(e.target.value)} required />
+                    <Input autoComplete="name" type="text" id="name" name="name" placeholder={t.contact.fullNamePlaceholder} value={name} onChange={(e) => setName(e.target.value)} required />
                 </div>
                 <FormControl id="phone">
                     <FormLabel htmlFor="phone">{t.contact.phone}</FormLabel>
-                    <Input autoComplete="true" as={InputMask} mask="___ ___ __ __" replacement={{ _: /\d/ }} type="phone" name="phone" placeholder={t.contact.phonePlaceholder} onChange={(e) => setPhone(e.target.value)} required />
+                    <Input as={InputMask} mask="___ ___ __ __" replacement={{ _: /\d/ }} autoComplete="tel" type="phone" name="phone" placeholder={t.contact.phonePlaceholder} onChange={(e) => setPhone(e.target.value)} required />
                 </FormControl>
                 <div className={styles.checkBox}>
                     <FormLabel htmlFor="email">{t.contact.emailText}</FormLabel>
-                    <Input autoComplete="true" id="email" type="email" name="email" placeholder={t.contact.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} required />
+                    <Input id="email" type="email" name="email" autoComplete="email" placeholder={t.contact.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} required />
                     <Checkbox id="newsletter_approve" size="md" colorScheme="white" onChange={(e) => setNewsapprove(e.target.checked)} defaultChecked>
                         {t.contact.newsapproveCheckText}
                     </Checkbox>
                 </div>
                 <div>
                     <FormLabel htmlFor="message">{t.contact.message}</FormLabel>
-                    <Textarea name="message" id="message" rows="5" placeholder={t.contact.messagePlaceholder} value={message} onChange={(e) => setMessage(e.target.value)} required></Textarea>
+                    <Textarea name="message" id="message" rows="5" autoComplete="off" placeholder={t.contact.messagePlaceholder} value={message} onChange={(e) => setMessage(e.target.value)} required></Textarea>
                 </div>
                 <Flex>
                     <Button
