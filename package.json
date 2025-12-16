@@ -1,11 +1,11 @@
 {
     "name": "sanghaaspat",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "private": true,
     "scripts": {
-        "allclear": "trash .next node_modules",
-        "clean": "trash .next",
-        "dev": "trash .next && next dev",
+        "allclear": "rm -rf .next node_modules",
+        "clean": "rm -rf .next",
+        "dev": "rm -rf .next && next dev",
         "build": "next build",
         "start": "next start",
         "lint": "next lint",
@@ -47,7 +47,6 @@
         "recoil": "^0.7.7",
         "sass": "^1.52.3",
         "sharp": "^0.34.3",
-        "trash-cli": "^6.0.0",
         "tsx": "^4.19.2"
     },
     "devDependencies": {
