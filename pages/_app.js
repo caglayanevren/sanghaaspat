@@ -10,6 +10,8 @@ import { ChakraProvider, extendTheme } from '@chakra-ui/react';
 import theme from '../styles/theme';
 import Provider from '../components/provider';
 
+import Script from 'next/script';
+
 const themes = extendTheme(theme);
 
 function MyApp({ Component, pageProps }) {
