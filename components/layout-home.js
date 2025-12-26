@@ -11,10 +11,22 @@ import {
     Wrap,
 } from '@chakra-ui/react';
 import Footer from './Footer';
+import Head from 'next/head';
+import { useRouter } from 'next/router';
 
-export default function Layout({ children }) {
+export default function Layout({ children, canonical }) {
+    const router = useRouter();
+    const site = process.env.NEXT_PUBLIC_SITE_URL ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '') : null;
+    const { locale } = router;
+    const derivedCanonical = canonical || (site ? `${site}/${locale}${router.asPath.split('?')[0]}` : null);
+
+
     return (
         <>
+            <Head>
+                {derivedCanonical && <link rel="canonical" href={derivedCanonical} />}
+            </Head>
+
             <NavBar
                 position={{ base: 'absolute', md: 'relative' }}
                 zIndex={3}
