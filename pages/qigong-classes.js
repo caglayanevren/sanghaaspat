@@ -38,7 +38,7 @@ export async function getStaticProps({ locale }) {
 
     const allPrograms = await getAllProgramFromNotion(locale);
     const recordMap = await getRecordMap(dbid);
-    const collectionTitle = getPageTitle(recordMap); 
+    const collectionTitle = locale === 'en' ? 'Medikal Qi Gong weekly schedule of classes' : locale === 'tr' ? 'Medikal Qi Gong haftalık ders programı' : '';; 
 
     return {
         props: {

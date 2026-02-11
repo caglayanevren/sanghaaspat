@@ -26,7 +26,7 @@ export default function RetreatForm(params) {
         setName('');
         setEmail('');
         //setNewsapprove(true);
-        setPhone(' ');
+        setPhone('');
         setPot('');
         setMessage('');
         const timeout = setTimeout(() => {

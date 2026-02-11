@@ -1,52 +1,74 @@
 import { getRecordMap, mapImageUrl } from '@/libs/notion';
 import { Post } from '@/types/post';
+import { getSafe, buildPropertyMap, parseNotionDate } from './services-func';
 
-export async function getAllPostsFromNotion() {
+export async function getAllPostsFromNotion(): Promise<Post[]> {
     const allPosts: Post[] = [];
     const recordMap = await getRecordMap(process.env.NOTION_DATABASE_ID!);
     const { block, collection } = recordMap;
-    const schema = Object.values(collection)[0].value.schema;
-    const propertyMap: Record<string, string> = {};
 
-    Object.keys(schema).forEach((key) => {
-        propertyMap[schema[key].name] = key;
+  // ----- Schema & property map -----
+  const rawCollection: any = collection as any;
+  const collectionId = Object.keys(rawCollection ?? {})[0];
+  const schema = rawCollection?.[collectionId]?.value?.value?.schema ?? {};
+
+  if (!schema || Object.keys(schema).length === 0) {
+    console.error('Notion schema not found or empty:', collection);
+    return allPosts;
+  }
+
+  const propertyMap = buildPropertyMap(schema);
+
+  // ----- Iterate blocks -----
+  const rawBlock: any = block as any;
+
+  Object.keys(rawBlock ?? {}).forEach((pageId) => {
+    const page = rawBlock?.[pageId]?.value?.value;
+
+    //if (!page || page.type === 'collection_view_page') return;
+    if (page.type !== 'page') return;
+
+    const properties = page.properties;
+    if (!properties || !propertyMap['Slug']) return;
+    if (!properties[propertyMap['Slug']]) return;
+
+    // ----- Last edited date -----
+    const contents = page.content || [];
+    const dates = contents
+      .map((content: string) => rawBlock?.[content]?.value?.value?.last_edited_time)
+      .filter(Boolean);
+
+    dates.push(page.last_edited_time);
+    dates.sort((a: number, b: number) => b - a);
+    const lastEditedAt = dates[0];
+
+    const slug = getSafe(() => properties[propertyMap['Slug']][0][0], '');
+    const title = getSafe(() => properties[propertyMap['Page']][0][0], '');
+    const categories = getSafe(() => properties[propertyMap['Category']][0][0].split(','), '');
+    const cover = getSafe(() => properties[propertyMap['Cover']][0][1][0][1], '');
+    const date = getSafe(() => properties[propertyMap['Date']][0][1][0][1]['start_date'], '');
+    const published = getSafe(() => properties[propertyMap['Published']][0][0], 'No') === 'Yes';
+
+        const { startDate } = parseNotionDate(
+        properties,
+        propertyMap['Date'],
+        'en'
+        );
+
+        allPosts.push({
+           id: pageId,
+           title,
+           slug,
+           cover: mapImageUrl(cover, page) || '',
+           date,
+           published,
+           lastEditedAt,
+           language: '',
+           imageid: '',
+           imageurl: ''
+       });
+       
     });
 
-    Object.keys(block).forEach((pageId) => {
-        const { properties, last_edited_time } = block[pageId].value;
-        if (block[pageId].value.type === 'page' && properties[propertyMap['Slug']]) {
-
-            const contents = block[pageId].value.content || [];
-            const dates = contents.map((content) => {
-                return block[content]?.value?.last_edited_time;
-            });
-            dates.push(last_edited_time);
-            dates.sort((a, b) => b - a);
-            const lastEditedAt = dates[0];
-
-            const id = pageId;
-            const slug = properties[propertyMap['Slug']][0][0];
-            const title = properties[propertyMap['Page']][0][0];
-            const categories = properties[propertyMap['Category']][0][0].split(',');
-            const cover = properties[propertyMap['Cover']][0][1][0][1];
-            const date = properties[propertyMap['Date']][0][1][0][1]['start_date'];
-            const published = properties[propertyMap['Published']][0][0] === 'Yes';
-
-            allPosts.push({
-                id,
-                title,
-                slug,
-                // Fix 403 error for images.
-                // https://github.com/NotionX/react-notion-x/issues/211
-                cover: mapImageUrl(cover, block[pageId].value) || '',
-                date,
-                published,
-                lastEditedAt,
-                language: '',
-                imageid: '',
-                imageurl: ''
-            });
-        }
-    });
     return allPosts;
 }
