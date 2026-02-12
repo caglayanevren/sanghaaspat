@@ -5,9 +5,16 @@ import { getSafe, buildPropertyMap, parseNotionDate } from './services-func';
 
 export async function getAllPostsFromNotion(): Promise<Post[]> {
   const allPosts: Post[] = [];
-
-  const recordMap = await getRecordMap(process.env.NOTION_DATABASE_ID!);
-  const { block, collection } = recordMap;
+  let block: unknown;
+  let collection: unknown;
+  try {
+    const recordMap = await getRecordMap(process.env.NOTION_DATABASE_ID!);
+    block = recordMap.block;
+    collection = recordMap.collection;
+  } catch (error) {
+    console.error('Failed to fetch posts from Notion:', error);
+    return allPosts;
+  }
 
   // ----- Schema & property map -----
   const rawCollection: any = collection as any;

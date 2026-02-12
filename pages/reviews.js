@@ -1,4 +1,3 @@
-const { Client } = require('@notionhq/client');
 import { useRouter } from 'next/router';
 import Layout from '../components/layout';
 import Band from '../components/Band';

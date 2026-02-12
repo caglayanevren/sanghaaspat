@@ -16,44 +16,53 @@ import { useRouter } from 'next/router';
 import { events as eventsConfig } from '../../../config/config'
 
 export async function getStaticPaths({ locales }: { locales: string[] }) {
-    const allPosts = await getAllPostsFromNotion();
-    //console.log("allPosts::",allPosts)
-    let paths: { params: { slug: string; }; locale: string; }[] = [];
+    try {
+        const allPosts = await getAllPostsFromNotion();
+        const paths: { params: { slug: string; }; locale: string; }[] = [];
 
-    allPosts.forEach((post) => {
-        for (const locale of locales) {
-            if (post.language === locale) {
-                paths.push({
-                    params: {
-                        slug: String(post.slug)
-                    },
-                    locale
-                });
+        allPosts.forEach((post) => {
+            for (const locale of locales) {
+                if (post.language === locale) {
+                    paths.push({
+                        params: {
+                            slug: String(post.slug)
+                        },
+                        locale
+                    });
+                }
             }
-        }
-    })
+        })
 
-    return { paths, fallback: false }
+        return { paths, fallback: false }
+    } catch (error) {
+        console.error('Failed to build event paths from Notion:', error);
+        return { paths: [], fallback: 'blocking' }
+    }
 }
 
 export async function getStaticProps({ params, locale }: { params: { slug: string }, locale: string }) {
-    let recordMap;
-    const allPosts = await getAllPostsFromNotion();
-    const post = allPosts.find((p) => {
-        return String(p.slug) === String(params.slug) && String(p.language) === String(locale)
-    });
-    if (!post) return { notFound: true, revalidate: 30 }
-    if (post) {
-        recordMap = await getRecordMap(post.id);
-    }
-    return {
-        props: {
-            post,
-            recordMap,
-            lang: locale,
-            locale
-        },
-        revalidate: 30,
+    try {
+        let recordMap;
+        const allPosts = await getAllPostsFromNotion();
+        const post = allPosts.find((p) => {
+            return String(p.slug) === String(params.slug) && String(p.language) === String(locale)
+        });
+        if (!post) return { notFound: true, revalidate: 30 }
+        if (post) {
+            recordMap = await getRecordMap(post.id);
+        }
+        return {
+            props: {
+                post,
+                recordMap,
+                lang: locale,
+                locale
+            },
+            revalidate: 30,
+        }
+    } catch (error) {
+        console.error('Failed to fetch event detail from Notion:', error);
+        return { notFound: true, revalidate: 30 };
     }
 }
 

@@ -10,18 +10,28 @@ import { Interval, DateTime } from 'luxon';
 import { events as eventsConfig } from '../../config/config'
 
 export async function getStaticProps({ locale }) {
-    const allPosts = await getAllPostsFromNotion();
-    const posts = allPosts.filter((p) => p.language === locale)
-                        .filter((a) => a.published === true)
-                        .sort((a,b) => DateTime.fromFormat(b.startDate, 'y-LL-dd', {locale: b.language}).valueOf() - DateTime.fromFormat(a.startDate, 'y-LL-dd', {locale: a.language}).valueOf());
-    //console.log("posts:", posts)
-    return {
-        props: {
-            locale,
-            posts,
-        },
-        revalidate: 30,
-    };
+    try {
+        const allPosts = await getAllPostsFromNotion();
+        const posts = allPosts.filter((p) => p.language === locale)
+                            .filter((a) => a.published === true)
+                            .sort((a,b) => DateTime.fromFormat(b.startDate, 'y-LL-dd', {locale: b.language}).valueOf() - DateTime.fromFormat(a.startDate, 'y-LL-dd', {locale: a.language}).valueOf());
+        return {
+            props: {
+                locale,
+                posts,
+            },
+            revalidate: 30,
+        };
+    } catch (error) {
+        console.error('Failed to fetch event list from Notion:', error);
+        return {
+            props: {
+                locale,
+                posts: [],
+            },
+            revalidate: 30,
+        };
+    }
 }
 
 export default function Events(props) {

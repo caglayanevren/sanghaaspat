@@ -1,5 +1,4 @@
-const { Client } = require('@notionhq/client');
-import { databaseId, getDatabase, getPage, getBlocks } from '../lib/notion';
+import { getPage, getBlocks } from '../lib/notion';
 import Layout from '../components/layout';
 import Band from '../components/Band';
 import CustomHead from '../components/CustomHead';
@@ -12,33 +11,38 @@ import { getAllImagesFromQiMassageSlider } from '@/services/getQiMassageSliderIm
 import { qimassage as qimassageConfig } from '../config/config';
 
 export async function getStaticProps({ locale }) {
-    const allPosts = await getAllImagesFromQiMassageSlider();
+    try {
+        const allPosts = await getAllImagesFromQiMassageSlider();
 
-    const pageIdEn = qimassageConfig.english.notionPageId;
-    const pageIdTr = qimassageConfig.turkish.notionPageId;
+        const pageIdEn = qimassageConfig.english.notionPageId;
+        const pageIdTr = qimassageConfig.turkish.notionPageId;
 
-    const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
+        const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
 
-    const pageresponse = await getPage(pageId);
-    const blockresponse = await getBlocks(pageId);
+        const pageresponse = await getPage(pageId);
+        const blockresponse = await getBlocks(pageId);
 
-    const sectionContents = [];
-    const sectionContentLength = blockresponse.results.length;
+        const sectionContents = [];
+        const sectionContentLength = blockresponse.results.length;
 
-    for (let i = 0; i < sectionContentLength; i++) {
-        sectionContents.push(blockresponse.results[i].paragraph.rich_text[0].text.content);
+        for (let i = 0; i < sectionContentLength; i++) {
+            sectionContents.push(blockresponse.results[i].paragraph.rich_text[0].text.content);
+        }
+
+        return {
+            props: {
+                results: pageresponse,
+                contents: sectionContents,
+                locale,
+                pageId,
+                allPosts,
+            },
+            revalidate: 30,
+        };
+    } catch (error) {
+        console.error('Failed to fetch qi massage page content from Notion:', error);
+        return { notFound: true, revalidate: 30 };
     }
-
-    return {
-        props: {
-            results: pageresponse,
-            contents: sectionContents,
-            locale,
-            pageId,
-            allPosts,
-        },
-        revalidate: 30,
-    };
 }
 
 export default function QiMassage(props) {

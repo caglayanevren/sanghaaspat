@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-const { Client } = require('@notionhq/client');
+import { Client } from '@notionhq/client';
 import { getErrorMessage } from '@/utils/get-error-message';
 
 const notion = new Client({
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
 
         await notion.pages.create({
             parent: {
-                database_id: process.env.SANGHAASPAT_RETREAT_SUBMISSIONS_DATABASE_ID,
+                database_id: process.env.SANGHAASPAT_RETREAT_SUBMISSIONS_DATABASE_ID!,
             },
             properties: {
                 Name: {

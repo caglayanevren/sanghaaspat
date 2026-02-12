@@ -8,19 +8,24 @@ import { getBlocks } from '../lib/notion';
 import { home as homeConfig } from '../config/config'
 
 export async function getStaticProps({ locale }) {
-    const pageIdEn = homeConfig.english.notionPageId;
-    const pageIdTr = homeConfig.turkish.notionPageId;
-    const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
-    const response = await getBlocks(pageId);
-    
-    return {
-        props: {
-            results: response,
-            locale,
-            pageId,
-        },
-        revalidate: 30,
-    };
+    try {
+        const pageIdEn = homeConfig.english.notionPageId;
+        const pageIdTr = homeConfig.turkish.notionPageId;
+        const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
+        const response = await getBlocks(pageId);
+
+        return {
+            props: {
+                results: response,
+                locale,
+                pageId,
+            },
+            revalidate: 30,
+        };
+    } catch (error) {
+        console.error('Failed to fetch home content from Notion:', error);
+        return { notFound: true, revalidate: 30 };
+    }
 }
 
 export default function Home(props) {

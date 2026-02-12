@@ -1,5 +1,4 @@
-const { Client } = require('@notionhq/client');
-import { databaseId, getDatabase, getPage, getBlocks } from '../lib/notion';
+import { getPage, getBlocks } from '../lib/notion';
 import Layout from '../components/layout';
 import CustomHead from '../components/CustomHead';
 import Band from '../components/Band';
@@ -10,31 +9,35 @@ import { Link, Flex, VStack, Box, Heading, Text, Container, Button } from '@chak
 import { retreats as retreatsConfig } from '../config/config';
 
 export async function getStaticProps({ locale }) {
-    //const notion = new Client({ auth: process.env.NOTION_API_KEY });
-    const pageIdEn = retreatsConfig.english.notionPageId;
-    const pageIdTr = retreatsConfig.turkish.notionPageId;
+    try {
+        const pageIdEn = retreatsConfig.english.notionPageId;
+        const pageIdTr = retreatsConfig.turkish.notionPageId;
 
-    const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
+        const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
 
-    const pageresponse = await getPage(pageId);
-    const blockresponse = await getBlocks(pageId);
+        const pageresponse = await getPage(pageId);
+        const blockresponse = await getBlocks(pageId);
 
-    const sectionContents = [];
-    const sectionContentLength = blockresponse.results.length;
+        const sectionContents = [];
+        const sectionContentLength = blockresponse.results.length;
 
-    for (let i = 0; i < sectionContentLength; i++) {
-        sectionContents.push(blockresponse.results[i].paragraph.rich_text[0].text.content);
+        for (let i = 0; i < sectionContentLength; i++) {
+            sectionContents.push(blockresponse.results[i].paragraph.rich_text[0].text.content);
+        }
+
+        return {
+            props: {
+                results: pageresponse,
+                contents: sectionContents,
+                locale,
+                pageId,
+            },
+            revalidate: 30,
+        };
+    } catch (error) {
+        console.error('Failed to fetch retreats page content from Notion:', error);
+        return { notFound: true, revalidate: 30 };
     }
-
-    return {
-        props: {
-            results: pageresponse,
-            contents: sectionContents,
-            locale,
-            pageId,
-        },
-        revalidate: 30,
-    };
 }
 
 export default function About(props) {

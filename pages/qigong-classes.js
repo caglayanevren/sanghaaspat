@@ -1,5 +1,4 @@
-const { Client } = require('@notionhq/client');
-import { databaseId, getDatabase, getPage, getBlocks } from '../lib/notion';
+import { getPage, getBlocks } from '../lib/notion';
 import { useRouter } from 'next/router';
 import Layout from '../components/layout';
 import CustomHead from '../components/CustomHead';
@@ -24,36 +23,41 @@ import { qigongClasses as qigongClassesConfig } from '../config/config';
 import { qimassage as qimassageConfig } from '../config/config';
 
 export async function getStaticProps({ locale }) {
-    const allImages = await getAllImagesFromQiGongClassesSlider();
+    try {
+        const allImages = await getAllImagesFromQiGongClassesSlider();
 
-    const pageIdEn = qigongClassesConfig.english.notionPageId;
-    const pageIdTr = qigongClassesConfig.turkish.notionPageId;
+        const pageIdEn = qigongClassesConfig.english.notionPageId;
+        const pageIdTr = qigongClassesConfig.turkish.notionPageId;
 
-    const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
+        const pageId = locale === 'en' ? pageIdEn : locale === 'tr' ? pageIdTr : 'lang error';
 
-    const pageresponse = await getPage(pageId);
-    const blockresponse = await getBlocks(pageId);
+        const pageresponse = await getPage(pageId);
+        const blockresponse = await getBlocks(pageId);
 
-    const dbid = locale === 'en' ? process.env.SANGHAASPAT_EN_PROGRAM_DATABASE_ID : locale === 'tr' ? process.env.SANGHAASPAT_TR_PROGRAM_DATABASE_ID : 'lang error';
+        const dbid = locale === 'en' ? process.env.SANGHAASPAT_EN_PROGRAM_DATABASE_ID : locale === 'tr' ? process.env.SANGHAASPAT_TR_PROGRAM_DATABASE_ID : 'lang error';
 
-    const allPrograms = await getAllProgramFromNotion(locale);
-    const recordMap = await getRecordMap(dbid);
-    const collectionTitle = locale === 'en' ? 'Medikal Qi Gong weekly schedule of classes' : locale === 'tr' ? 'Medikal Qi Gong haftalık ders programı' : '';; 
+        const allPrograms = await getAllProgramFromNotion(locale);
+        const recordMap = await getRecordMap(dbid);
+        const collectionTitle = locale === 'en' ? 'Medikal Qi Gong weekly schedule of classes' : locale === 'tr' ? 'Medikal Qi Gong haftalık ders programı' : '';; 
 
-    return {
-        props: {
-            pageresponse,
-            blockresponse,
-            locale,
-            pageId,
-            allImages,
-            allPrograms: allPrograms.sort((a,b)=> {
-                return a.sort - b.sort
-            }),
-            collectionTitle,
-        },
-        revalidate: 30,
-    };
+        return {
+            props: {
+                pageresponse,
+                blockresponse,
+                locale,
+                pageId,
+                allImages,
+                allPrograms: allPrograms.sort((a,b)=> {
+                    return a.sort - b.sort
+                }),
+                collectionTitle,
+            },
+            revalidate: 30,
+        };
+    } catch (error) {
+        console.error('Failed to fetch qigong page content from Notion:', error);
+        return { notFound: true, revalidate: 30 };
+    }
 }
 
 export default function QiGongClasses(props) {
