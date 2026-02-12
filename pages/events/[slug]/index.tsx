@@ -3,7 +3,7 @@ import Band from '@/components/Band';
 import CustomHead from '@/components/CustomHead';
 import { Link, Flex, VStack, Box, Spacer, Heading, Text, Container, Button, SimpleGrid, Skeleton, SkeletonCircle, SkeletonText, Icon } from '@chakra-ui/react';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+//import { notFound } from 'next/navigation';
 import NotionPage from '@/components/notion-page';
 import { getRecordMap } from '@/libs/notion';
 import { getAllPostsFromNotion } from '@/services/events';
@@ -42,6 +42,7 @@ export async function getStaticProps({ params, locale }: { params: { slug: strin
     const post = allPosts.find((p) => {
         return String(p.slug) === String(params.slug) && String(p.language) === String(locale)
     });
+    if (!post) return { notFound: true, revalidate: 30 }
     if (post) {
         recordMap = await getRecordMap(post.id);
     }
@@ -62,7 +63,7 @@ export default function PostPage(props: { post: Post, recordMap: ExtendedRecordM
     const { locale } = router;
     const t = locale === 'en' ? en : tr;
 
-    if (!props.post) { return notFound() }
+    //if (!props.post) { return notFound() }
 
     if (!props.post.published) {
         return (
