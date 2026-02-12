@@ -1,35 +1,27 @@
 import { useState } from 'react';
-import { decode } from 'html-entities';
 import { useRouter } from 'next/router';
 import {
-    Link,
     Flex,
-    VStack,
     Stack,
-    Box,
     Heading,
     Text,
     Container,
-    Icon,
     Input,
     Button,
-    Tooltip,
     Popover,
     PopoverTrigger,
     PopoverContent,
     PopoverHeader,
     PopoverBody,
-    PopoverFooter,
     PopoverArrow,
     PopoverCloseButton,
-    PopoverAnchor,
 } from '@chakra-ui/react';
 import en from '../../locales/en';
 import tr from '../../locales/tr';
 import { WarningIcon } from '@chakra-ui/icons';
 import { HiOutlineArrowNarrowRight } from 'react-icons/hi';
 
-const NewsletterForm = ({ status, message, onValidated }) => {
+const NewsletterForm = ({ status, onValidated }) => {
     const [error, setError] = useState(null);
     const [firstName, setFirstName] = useState(null);
     const [lastName, setLastName] = useState(null);
@@ -72,24 +64,6 @@ const NewsletterForm = ({ status, message, onValidated }) => {
             // Trigger the button element with a click
             handleFormSubmit();
         }
-    };
-
-    /**
-     * Extract message from string.
-     *
-     * @param {String} message
-     * @return {null|*}
-     */
-    const getMessage = (message) => {
-        if (!message) {
-            return null;
-        }
-        const result = message?.split('-') ?? null;
-        if ('0' !== result?.[0]?.trim()) {
-            return decode(message);
-        }
-        const formattedMessage = result?.[1]?.trim() ?? null;
-        return formattedMessage ? decode(formattedMessage) : null;
     };
 
     return (

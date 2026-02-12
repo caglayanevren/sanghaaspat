@@ -1,6 +1,6 @@
 import Head from 'next/head';
 
-export default function CustomHead({ pageName, locale, ...props }) {
+export default function CustomHead({ pageName, locale }) {
     return (
         <Head>
             <title>

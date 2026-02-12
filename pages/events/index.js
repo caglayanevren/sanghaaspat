@@ -1,11 +1,11 @@
 import Layout from '../../components/layout';
 import Band from '../../components/Band';
 import CustomHead from '../../components/CustomHead';
-import { Link, Flex, VStack, Box, Spacer, Heading, Text, Container, Button, SimpleGrid, Skeleton, SkeletonCircle, SkeletonText, Icon } from '@chakra-ui/react';
-import { imagecontainer, firstSectionContainer } from '../../styles/Events.module.scss';
+import { Flex, VStack, Container } from '@chakra-ui/react';
+import { firstSectionContainer } from '../../styles/Events.module.scss';
 import PostsGrid from '../../components/posts/posts-grid';
 import { getAllPostsFromNotion } from '../../services/events';
-import { Interval, DateTime } from 'luxon';
+import { DateTime } from 'luxon';
 
 import { events as eventsConfig } from '../../config/config'
 

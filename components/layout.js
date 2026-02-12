@@ -1,5 +1,5 @@
 import NavBar from './navbar/Navbar';
-import { Link, Flex, VStack, Box, Heading, Text, Container, Button, Wrap } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
 import Footer from './Footer';
 import Head from 'next/head';
 import { useRouter } from 'next/router';

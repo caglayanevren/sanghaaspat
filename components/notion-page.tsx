@@ -9,9 +9,9 @@ import { NotionRenderer } from 'react-notion-x';
 
 //import CategoryList from '@/components/category-list';
 //import useMounted from '@/hooks/use-mounted';
-import { Post } from '@/types/post';
+//import { Post } from '@/types/post';
 
-export default function NotionPage({ post, recordMap }: { post: Post; recordMap: ExtendedRecordMap }) {
+export default function NotionPage({ recordMap }: { recordMap: ExtendedRecordMap }) {
     //const { theme } = useTheme();
     //const mounted = useMounted();
 

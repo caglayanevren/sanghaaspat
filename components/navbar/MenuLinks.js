@@ -1,4 +1,4 @@
-import { Box, Stack, Link, Icon, Container } from '@chakra-ui/react';
+import { Box, Stack, Link, Icon } from '@chakra-ui/react';
 import { FaFacebook, FaInstagram } from 'react-icons/fa';
 import { SunIcon } from '@chakra-ui/icons';
 import { useRouter } from 'next/router';
@@ -10,7 +10,7 @@ import { home as homeConfig } from '../../config/config'
 
 export default function MenuLinks({ isOpen }) {
     const router = useRouter();
-    const { locale, locales, defaultLocale } = router;
+    const { locale } = router;
     return (
         <Box display={{ base: isOpen ? 'block' : 'none', md: 'block' }} flexBasis={{ base: '100%', md: 'auto' }}>
             <Stack spacing={[8, 8, 5, 10]} align="center" justify={['center', 'space-between', 'flex-end', 'flex-end']} direction={['column', 'column', 'row', 'row']} pt={[4, 4, 0, 0]}>

@@ -1,9 +1,8 @@
 import Layout from '@/components/layout';
 import Band from '@/components/Band';
 import CustomHead from '@/components/CustomHead';
-import { Link, Flex, VStack, Box, Spacer, Heading, Text, Container, Button, SimpleGrid, Skeleton, SkeletonCircle, SkeletonText, Icon } from '@chakra-ui/react';
+import { Link, Flex, VStack, Container } from '@chakra-ui/react';
 import Image from 'next/image';
-//import { notFound } from 'next/navigation';
 import NotionPage from '@/components/notion-page';
 import { getRecordMap } from '@/libs/notion';
 import { getAllPostsFromNotion } from '@/services/events';
@@ -72,8 +71,6 @@ export default function PostPage(props: { post: Post, recordMap: ExtendedRecordM
     const { locale } = router;
     const t = locale === 'en' ? en : tr;
 
-    //if (!props.post) { return notFound() }
-
     if (!props.post.published) {
         return (
             <article data-revalidated-at={new Date().getTime()} className="mx-auto mt-40 text-center" suppressHydrationWarning>
@@ -97,7 +94,7 @@ export default function PostPage(props: { post: Post, recordMap: ExtendedRecordM
                             <div className="relative aspect-[3/2] w-[90vw] max-w-[900px]">
                                 <Image src={props.post.cover} alt="cover" fill style={{ objectFit: 'cover' }} priority />
                             </div>
-                            <NotionPage post={props.post} recordMap={props.recordMap} />
+                            <NotionPage recordMap={props.recordMap} />
                         </article>
                     </Container>
                 </VStack>

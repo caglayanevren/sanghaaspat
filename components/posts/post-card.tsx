@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Post } from '@/types/post';
 import { useRouter } from 'next/router';
 
-export default function PostCard({ post: { slug, title, date, cover, language } }: { post: Post }) {
+export default function PostCard({ post: { slug, title, date, cover } }: { post: Post }) {
     const router = useRouter();
     const { locale } = router;
     return (

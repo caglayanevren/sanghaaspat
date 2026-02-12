@@ -8,7 +8,7 @@ import en from '../../locales/en';
 import tr from '../../locales/tr';
 import styles from '../../styles/ContactForm.module.scss';
 
-export default function ContactForm(params) {
+export default function ContactForm() {
     // Input states
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -29,7 +29,7 @@ export default function ContactForm(params) {
         setPhone(' ');
         setPot('');
         setMessage('');
-        const timeout = setTimeout(() => {
+        setTimeout(() => {
             setDisabled(false);
         }, 15000);
     };

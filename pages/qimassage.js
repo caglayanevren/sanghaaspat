@@ -3,7 +3,7 @@ import Layout from '../components/layout';
 import Band from '../components/Band';
 import CustomHead from '../components/CustomHead';
 import FirstSection from '../components/qimassage/FirstSection';
-import { Container, position } from '@chakra-ui/react';
+import { Container } from '@chakra-ui/react';
 import ImageSlider from '../components/ImageSlider2';
 
 import { getAllImagesFromQiMassageSlider } from '@/services/getQiMassageSliderImages';

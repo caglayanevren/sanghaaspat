@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Link, Flex, VStack, HStack, Stack, Box, Heading, Text, Container, Button, Spacer } from '@chakra-ui/react';
+import { Flex, VStack, Stack, Box, Heading, Text, Container } from '@chakra-ui/react';
 import {
     imagecontainer,
     //firstSectionContainer,

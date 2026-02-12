@@ -22,6 +22,7 @@ export default function MenuItem({
                     : 'lang error'
             }
             {...rest}
+            className={isLast ? 'last-menu-item' : ''}
         >
             {locale === 'en' ? textEn : locale === 'tr' ? textTr : 'lang error'}
         </Link>

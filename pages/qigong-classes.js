@@ -4,7 +4,7 @@ import Layout from '../components/layout';
 import CustomHead from '../components/CustomHead';
 import Band from '../components/Band';
 import Image from 'next/image';
-import { Link, Flex, VStack, Box, Spacer, Heading, Text, Container, Button, SimpleGrid } from '@chakra-ui/react';
+import { Link, Flex, VStack, Box, Heading, Text, Container, Button, SimpleGrid } from '@chakra-ui/react';
 import { ArrowForwardIcon } from '@chakra-ui/icons';
 import firstImage from '../public/images/qigong-classes/qigong-classes.jpg';
 import { imagecontainer, firstSectionContainer } from '../styles/QiGongClasses.module.scss';
@@ -14,8 +14,6 @@ import ImageSlider from '../components/ImageSlider2';
 
 import ProgramGrid from '../components/timetable/program';
 import { getAllProgramFromNotion } from '../services/program';
-import { getRecordMap } from '../libs/notion';
-import { getPageTitle, getTextContent } from 'notion-utils'
 
 import { getAllImagesFromQiGongClassesSlider } from '@/services/getQiGongClassesSliderImages';
 
@@ -34,10 +32,8 @@ export async function getStaticProps({ locale }) {
         const pageresponse = await getPage(pageId);
         const blockresponse = await getBlocks(pageId);
 
-        const dbid = locale === 'en' ? process.env.SANGHAASPAT_EN_PROGRAM_DATABASE_ID : locale === 'tr' ? process.env.SANGHAASPAT_TR_PROGRAM_DATABASE_ID : 'lang error';
-
         const allPrograms = await getAllProgramFromNotion(locale);
-        const recordMap = await getRecordMap(dbid);
+
         const collectionTitle = locale === 'en' ? 'Medikal Qi Gong weekly schedule of classes' : locale === 'tr' ? 'Medikal Qi Gong haftalık ders programı' : '';; 
 
         return {

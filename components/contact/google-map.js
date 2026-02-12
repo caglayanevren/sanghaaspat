@@ -14,7 +14,7 @@ export default function GoogleMaps({ apikey, ...props }) {
             const mapId= process.env.siteTitle + "_map";
             const google = window.google;
             const myLatLng = { lat: 36.9888899646976, lng: 27.31811194687439 };
-            const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
+            await google.maps.importLibrary("marker");
             map = new google.maps.Map(googlemap.current, {
                 center: myLatLng,
                 zoom: 13,

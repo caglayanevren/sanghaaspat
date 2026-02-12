@@ -4,7 +4,7 @@ import CustomHead from '../components/CustomHead';
 import Band from '../components/Band';
 import RetreatForm from '../components/retreat/retreat-form';
 import FirstSection from '../components/retreat/FirstSection';
-import { Link, Flex, VStack, Box, Heading, Text, Container, Button } from '@chakra-ui/react';
+import { Container } from '@chakra-ui/react';
 
 import { retreats as retreatsConfig } from '../config/config';
 

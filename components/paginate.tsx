@@ -13,11 +13,12 @@ export default function Paginate({ totalPages, elementToScroll }: { totalPages: 
     const handlePageChange = ({ selected }: { selected: number }) => {
         setPage(selected + 1);
 
-        elementToScroll &&
+        if (elementToScroll) {
             elementToScroll.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start',
             });
+        }
     };
 
     return (

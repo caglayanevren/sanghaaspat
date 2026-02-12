@@ -1,6 +1,12 @@
 import { getRecordMap, mapImageUrl } from '@/libs/notion';
 import { Post } from '@/types/post';
-import { getSafe, buildPropertyMap, parseNotionDate } from './services-func';
+import { Block } from 'notion-types';
+import {
+  getSafe,
+  buildPropertyMap,
+  NotionSchemaField,
+  NotionPageRecord,
+} from './services-func';
 
 export async function getAllPostsFromNotion(): Promise<Post[]> {
     const allPosts: Post[] = [];
@@ -8,7 +14,10 @@ export async function getAllPostsFromNotion(): Promise<Post[]> {
     const { block, collection } = recordMap;
 
   // ----- Schema & property map -----
-  const rawCollection: any = collection as any;
+  const rawCollection = collection as Record<
+    string,
+    { value?: { value?: { schema?: Record<string, NotionSchemaField> } } }
+  >;
   const collectionId = Object.keys(rawCollection ?? {})[0];
   const schema = rawCollection?.[collectionId]?.value?.value?.schema ?? {};
 
@@ -20,12 +29,12 @@ export async function getAllPostsFromNotion(): Promise<Post[]> {
   const propertyMap = buildPropertyMap(schema);
 
   // ----- Iterate blocks -----
-  const rawBlock: any = block as any;
+  const rawBlock = block as Record<string, { value?: { value?: NotionPageRecord } }>;
 
   Object.keys(rawBlock ?? {}).forEach((pageId) => {
     const page = rawBlock?.[pageId]?.value?.value;
 
-    //if (!page || page.type === 'collection_view_page') return;
+    if (!page) return;
     if (page.type !== 'page') return;
 
     const properties = page.properties;
@@ -36,30 +45,49 @@ export async function getAllPostsFromNotion(): Promise<Post[]> {
     const contents = page.content || [];
     const dates = contents
       .map((content: string) => rawBlock?.[content]?.value?.value?.last_edited_time)
-      .filter(Boolean);
+      .filter((editedAt): editedAt is number => typeof editedAt === 'number');
 
-    dates.push(page.last_edited_time);
+    if (typeof page.last_edited_time === 'number') {
+      dates.push(page.last_edited_time);
+    }
     dates.sort((a: number, b: number) => b - a);
-    const lastEditedAt = dates[0];
+    const lastEditedAt = dates[0] ?? Date.now();
 
-    const slug = getSafe(() => properties[propertyMap['Slug']][0][0], '');
-    const title = getSafe(() => properties[propertyMap['Page']][0][0], '');
-    const categories = getSafe(() => properties[propertyMap['Category']][0][0].split(','), '');
-    const cover = getSafe(() => properties[propertyMap['Cover']][0][1][0][1], '');
-    const date = getSafe(() => properties[propertyMap['Date']][0][1][0][1]['start_date'], '');
-    const published = getSafe(() => properties[propertyMap['Published']][0][0], 'No') === 'Yes';
+    const slug = getSafe(
+      () => (((properties[propertyMap['Slug']] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[0] as string),
+      ''
+    );
+    const title = getSafe(
+      () => (((properties[propertyMap['Page']] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[0] as string),
+      ''
+    );
+    //const categories = getSafe(() => properties[propertyMap['Category']][0][0].split(','), '');
+    const cover = getSafe(
+      () =>
+        (((((properties[propertyMap['Cover']] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[1] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[1] as string),
+      ''
+    );
+    const date = getSafe(
+      () =>
+        (((((properties[propertyMap['Date']] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[1] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[1] as { start_date?: string })?.start_date ?? '',
+      ''
+    );
+    const published = getSafe(
+      () => (((properties[propertyMap['Published']] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[0] as string),
+      'No'
+    ) === 'Yes';
 
-        const { startDate } = parseNotionDate(
-        properties,
-        propertyMap['Date'],
-        'en'
-        );
+        //const { startDate } = parseNotionDate(
+        //  properties,
+        //  propertyMap['Date'],
+        //  'en'
+        //);
 
         allPosts.push({
            id: pageId,
            title,
            slug,
-           cover: mapImageUrl(cover, page) || '',
+           cover: mapImageUrl(cover, page as unknown as Block) || '',
            date,
            published,
            lastEditedAt,

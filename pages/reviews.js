@@ -3,7 +3,7 @@ import Layout from '../components/layout';
 import Band from '../components/Band';
 import CustomHead from '../components/CustomHead';
 import Image from 'next/image';
-import { Link, Flex, VStack, Box, Spacer, Heading, Text, Container, Button, SimpleGrid, Skeleton, SkeletonCircle, SkeletonText, Avatar, chakra, Icon, useColorModeValue } from '@chakra-ui/react';
+import { Flex, VStack, Box, Heading, Text, Container, SimpleGrid, Avatar, chakra, Icon } from '@chakra-ui/react';
 import { imagecontainer, firstSectionContainer } from '../styles/Reviews.module.scss';
 import firstImage from '../public/images/reviews/reviews.jpg';
 import en from '../locales/en';

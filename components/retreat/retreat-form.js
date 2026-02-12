@@ -1,4 +1,4 @@
-import { Flex, Button, Input, Textarea, FormControl, FormLabel, chakra, Checkbox } from '@chakra-ui/react';
+import { Flex, Button, Input, Textarea, FormControl, FormLabel, chakra } from '@chakra-ui/react';
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { ToastContainer, toast } from 'react-toastify';
@@ -8,11 +8,10 @@ import en from '../../locales/en';
 import tr from '../../locales/tr';
 import styles from '../../styles/RetreatForm.module.scss';
 
-export default function RetreatForm(params) {
+export default function RetreatForm() {
     // Input states
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
-    const [newsapprove, setNewsapprove] = useState(true);
     const [phone, setPhone] = useState(' ');
     const [message, setMessage] = useState('');
     const [pot, setPot] = useState('');
@@ -25,11 +24,10 @@ export default function RetreatForm(params) {
     const clearState = () => {
         setName('');
         setEmail('');
-        //setNewsapprove(true);
         setPhone('');
         setPot('');
         setMessage('');
-        const timeout = setTimeout(() => {
+        setTimeout(() => {
             setDisabled(false);
         }, 15000);
     };
@@ -52,7 +50,6 @@ export default function RetreatForm(params) {
                 name,
                 phone,
                 email,
-                //newsapprove,
                 message,
             }),
         });
@@ -89,9 +86,6 @@ export default function RetreatForm(params) {
                 <div className={styles.checkBox}>
                     <FormLabel htmlFor="email">{t.retreat.emailText}</FormLabel>
                     <Input type="email" id="email" autoComplete="email" name="email" placeholder={t.retreat.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} required />
-                    {/* <Checkbox size="md" colorScheme="white" onChange={(e) => setNewsapprove(e.target.checked)} defaultChecked>
-                        {t.retreat.newsapproveCheckText}
-                    </Checkbox> */}
                 </div>
                 <div>
                     <FormLabel htmlFor="message">{t.retreat.message}</FormLabel>

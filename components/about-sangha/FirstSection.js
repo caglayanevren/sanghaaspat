@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Link, Flex, VStack, Box, Heading, Text, Container, Button } from '@chakra-ui/react';
+import { Flex, VStack, Box, Heading, Text, Container } from '@chakra-ui/react';
 import { imagecontainer, firstSectionContainer } from '../../styles/FirstSection.module.scss';
 import firstImage from '../../public/images/about-sangha/about-sangha.jpg';
 export default function FirstSection({ title, contents }) {

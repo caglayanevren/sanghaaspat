@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { Link, Flex, VStack, Box, Spacer, Heading, Text, Container, Button, SimpleGrid, Skeleton, SkeletonCircle, SkeletonText, Icon, Stack, Center } from '@chakra-ui/react';
+import { Flex, Box, Heading, Text, Container, SimpleGrid } from '@chakra-ui/react';
 import { Program } from '@/types/program';
 
 export default function ProgramGrid({ allPrograms, title, locale }: { allPrograms: Program[], title: string, locale: string }) {

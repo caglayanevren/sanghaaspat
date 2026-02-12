@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Link, Flex, VStack, Box, Heading, Text, Container, Button, GridItem, Grid } from '@chakra-ui/react';
+import { Flex, VStack, Box, Heading, Text, Container, GridItem, Grid } from '@chakra-ui/react';
 import { imagecontainer, firstSectionContainer } from '../../styles/FirstSection.module.scss';
 import firstImage from '../../public/images/retreats/dji_fly_20221001_124024_deck.jpg';
 import secondImage from '../../public/images/retreats/IMG_7538.jpg';

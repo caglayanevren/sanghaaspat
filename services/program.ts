@@ -1,7 +1,13 @@
 import { getRecordMap } from '@/libs/notion';
 import { Program } from '@/types/program';
+import { Block } from 'notion-types';
 //import { Post } from '@/types/post';
-import { getSafe, buildPropertyMap, parseNotionDate } from './services-func';
+import {
+  getSafe,
+  buildPropertyMap,
+  NotionSchemaField,
+  NotionPageRecord,
+} from './services-func';
 
 export async function getAllProgramFromNotion(locale: string): Promise<Program[]> {
     const dbid = locale === 'en' ? process.env.SANGHAASPAT_EN_PROGRAM_DATABASE_ID : locale === 'tr' ? process.env.SANGHAASPAT_TR_PROGRAM_DATABASE_ID : 'lang error';
@@ -10,7 +16,10 @@ export async function getAllProgramFromNotion(locale: string): Promise<Program[]
     const { block, collection } = recordMap;
 
   // ----- Schema & property map -----
-  const rawCollection: any = collection as any;
+  const rawCollection = collection as Record<
+    string,
+    { value?: { value?: { schema?: Record<string, NotionSchemaField> } } }
+  >;
   const collectionId = Object.keys(rawCollection ?? {})[0];
   const schema = rawCollection?.[collectionId]?.value?.value?.schema ?? {};
 
@@ -22,7 +31,7 @@ export async function getAllProgramFromNotion(locale: string): Promise<Program[]
   const propertyMap = buildPropertyMap(schema);
 
   // ----- Iterate blocks -----
-  const rawBlock: any = block as any;
+  const rawBlock = block as Record<string, { value?: { value?: NotionPageRecord } }>;
 
   Object.keys(rawBlock ?? {}).forEach((pageId) => {
     const page = rawBlock?.[pageId]?.value?.value;
@@ -39,11 +48,13 @@ export async function getAllProgramFromNotion(locale: string): Promise<Program[]
     const contents = page.content || [];
     const dates = contents
       .map((content: string) => rawBlock?.[content]?.value?.value?.last_edited_time)
-      .filter(Boolean);
+      .filter((editedAt): editedAt is number => typeof editedAt === 'number');
 
-    dates.push(page.last_edited_time);
+    if (typeof page.last_edited_time === 'number') {
+      dates.push(page.last_edited_time);
+    }
     dates.sort((a: number, b: number) => b - a);
-    const lastEditedAt = dates[0];
+    const lastEditedAt = dates[0] ?? Date.now();
 /*
         if(block[pageId].value.value !== undefined) {
             if(block[pageId].value.value.type !== 'collection_view') {
@@ -65,13 +76,24 @@ export async function getAllProgramFromNotion(locale: string): Promise<Program[]
                     }
                     }
 */
-        const sort = getSafe(() => properties[propertyMap['Sort']][0][0], '');
-        const days = getSafe(() => properties[propertyMap['Days']][0][0], '');
-        const published = getSafe(() => properties[propertyMap['Published']][0][0], 'No') === 'Yes';
+        const sort = Number(
+            getSafe(
+                () => (((properties[propertyMap['Sort']] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[0] as string),
+                '0'
+            )
+        );
+        const days = getSafe(
+            () => (((properties[propertyMap['Days']] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[0] as string),
+            ''
+        );
+        const published = getSafe(
+            () => (((properties[propertyMap['Published']] as unknown[] | undefined)?.[0] as unknown[] | undefined)?.[0] as string),
+            'No'
+        ) === 'Yes';
         const body = contents.map((content: string) => {
             //console.log("rawBlock?.[content]?.value?.value: XXXXX", rawBlock?.[content]?.value?.value)
-            return rawBlock?.[content]?.value?.value
-        });
+            return rawBlock?.[content]?.value?.value as Block | undefined;
+        }).filter((value): value is Block => Boolean(value));
         allProgram.push({
             id: pageId,
             sort,
