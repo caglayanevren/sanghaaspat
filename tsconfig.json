@@ -13,7 +13,7 @@
     "noEmit": true, // Derlenmiş JavaScript dosyalarını oluşturma
     "esModuleInterop": true, // CommonJS ve ES Modules arasında daha iyi uyum
     "module": "ESNext", // JavaScript modül sistemi
-    "moduleResolution": "Node", // Modül çözümleme stratejisi
+    "moduleResolution": "bundler", // Modül çözümleme stratejisi
     "resolveJsonModule": true, // JSON modüllerini içeri aktarabilme
     "isolatedModules": true, // Tek dosya modüllerinde bağımsız denetim
     "jsx": "preserve", // JSX korunmalı (Next.js için gerekli)
