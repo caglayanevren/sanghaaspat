@@ -32,7 +32,7 @@
         "isomorphic-unfetch": "^4.0.2",
         "keen-slider": "^6.8.6",
         "luxon": "^3.7.2",
-        "next": "^15.5.15",
+        "next": "^15.5.20",
         "next-themes": "^0.4.6",
         "notion-client": "^7.10.0",
         "notion-types": "^7.10.0",
@@ -60,7 +60,7 @@
         "encoding": "^0.1.13",
         "eslint": "9.39.2",
         "eslint-config-next": "^16.2.4",
-        "postcss": "^8.5.12",
+        "postcss": "^8.5.17",
         "tailwindcss": "^3.4.19",
         "typescript": "^6.0.3"
     },
@@ -78,7 +78,9 @@
             "yaml": ">=1.10.3",
             "picomatch": ">=2.3.2",
             "follow-redirects": ">=1.16.0",
-            "minimatch": ">=3.1.5"
+            "minimatch": ">=3.1.5",
+            "fast-uri": ">=3.1.1",
+            "@babel/plugin-transform-modules-systemjs": ">=7.29.4"
         },
         "ignoredBuiltDependencies": [
             "@parcel/watcher",
@@ -90,5 +92,5 @@
             "sharp"
         ]
     },
-    "packageManager": "pnpm@10.33.2+sha512.a90faf6feeab71ad6c6e57f94e0fe1a12f5dcc22cd754db40ae9593eb6a3e0b6b12e3540218bb37ae083404b1f2ce6db2a4121e979829b4aff94b99f49da1cf8"
+    "packageManager": "pnpm@11.12.0+sha512.820a6fbd0d9f04c226638002aead1e45340a9139dd5dc077c1d83ef44aa2481c8eb6637b4c9aa696a3c7e35ba818e49cf27213e5f2b91138d09b7a3e26e898ba"
 }

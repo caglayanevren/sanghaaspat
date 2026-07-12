@@ -32,8 +32,7 @@
   "include": [
     "next-env.d.ts", // Next.js için çevresel tipler
     "**/*.ts", // Tüm TypeScript dosyaları
-    "**/*.tsx" // Tüm TypeScript JSX dosyaları
-    ,
+    "**/*.tsx", // Tüm TypeScript JSX dosyaları
     ".next/types/**/*.ts"
   ],
   "exclude": [
