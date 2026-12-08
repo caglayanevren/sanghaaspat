@@ -11,13 +11,13 @@ export default function Layout({ children }) {
     const { locale } = router;
     const l = locale === 'en' ? '' : '/tr';
     const derivedCanonical = (site ? `${site}${l}${router.asPath.split('?')[0]}` : null);
-    const gtmid = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
+    //const gtmid = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
 
     return (
         <>
             <Head>
                 {derivedCanonical && <link rel="canonical" href={derivedCanonical} />}
-                <GoogleTagManager gtmId={gtmid} />
+                <GoogleTagManager gtmId="G-D4C9JXL36Z" />
             </Head>
             <NavBar position={{ base: 'absolute', md: 'relative' }} zIndex={3} pb={1} />
             <Box
