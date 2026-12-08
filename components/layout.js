@@ -3,6 +3,7 @@ import { Box } from '@chakra-ui/react';
 import Footer from './Footer';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import { GoogleTagManager } from '@next/third-parties/google'
 
 export default function Layout({ children }) {
     const router = useRouter();
@@ -10,11 +11,13 @@ export default function Layout({ children }) {
     const { locale } = router;
     const l = locale === 'en' ? '' : '/tr';
     const derivedCanonical = (site ? `${site}${l}${router.asPath.split('?')[0]}` : null);
+    const gtmid = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
 
     return (
         <>
             <Head>
                 {derivedCanonical && <link rel="canonical" href={derivedCanonical} />}
+                <GoogleTagManager gtmId={gtmid} />
             </Head>
             <NavBar position={{ base: 'absolute', md: 'relative' }} zIndex={3} pb={1} />
             <Box
