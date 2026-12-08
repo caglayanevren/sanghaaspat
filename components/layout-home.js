@@ -3,7 +3,7 @@ import { Box } from '@chakra-ui/react';
 import Footer from './Footer';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { GoogleTagManager } from '@next/third-parties/google'
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 export default function Layout({ children }) {
     const router = useRouter();
@@ -17,7 +17,7 @@ export default function Layout({ children }) {
         <>
             <Head>
                 {derivedCanonical && <link rel="canonical" href={derivedCanonical} />}
-                <GoogleTagManager gtmId="G-D4C9JXL36Z" />
+                <GoogleAnalytics gaId="G-D4C9JXL36Z" />
             </Head>
 
             <NavBar
